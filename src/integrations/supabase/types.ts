@@ -30,6 +30,7 @@ export type Database = {
           type_aas_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           asset_id: string
           created_at?: string
@@ -100,9 +101,10 @@ export type Database = {
           semantic_id: string | null
           submodel_id: string
           unit: string | null
-          value: Json
+          value: NonNullable<Json>
           value_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -111,7 +113,7 @@ export type Database = {
           semantic_id?: string | null
           submodel_id: string
           unit?: string | null
-          value: Json
+          value: NonNullable<Json>
           value_type: string
         }
         Update: {
@@ -122,7 +124,7 @@ export type Database = {
           semantic_id?: string | null
           submodel_id?: string
           unit?: string | null
-          value?: Json
+          value?: NonNullable<Json>
           value_type?: string
         }
         Relationships: [
@@ -144,6 +146,7 @@ export type Database = {
           id_short: string
           semantic_id: string
         }
+        ComputedFields: never
         Insert: {
           aas_id: string
           created_at?: string
@@ -181,6 +184,7 @@ export type Database = {
           site_id: string | null
           unbound_at: string | null
         }
+        ComputedFields: never
         Insert: {
           asset_id: string
           bound_at?: string
@@ -231,6 +235,7 @@ export type Database = {
           site_id: string | null
           to_location: string | null
         }
+        ComputedFields: never
         Insert: {
           asset_id: string
           created_at?: string
@@ -288,6 +293,7 @@ export type Database = {
           reason: string | null
           site_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entity_id: string
@@ -354,6 +360,7 @@ export type Database = {
           performed_by: string | null
           site_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           changes?: Json | null
@@ -394,12 +401,13 @@ export type Database = {
           id: string
           id_short: string
           name: string
-          properties: Json
+          properties: NonNullable<Json>
           semantic_id: string
           site_id: string | null
           standard: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -407,7 +415,7 @@ export type Database = {
           id?: string
           id_short: string
           name: string
-          properties?: Json
+          properties?: NonNullable<Json>
           semantic_id: string
           site_id?: string | null
           standard?: string
@@ -420,7 +428,7 @@ export type Database = {
           id?: string
           id_short?: string
           name?: string
-          properties?: Json
+          properties?: NonNullable<Json>
           semantic_id?: string
           site_id?: string | null
           standard?: string
@@ -447,6 +455,7 @@ export type Database = {
           target_id: string
           target_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -496,6 +505,7 @@ export type Database = {
           site_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aspect_code: string
           created_at?: string
@@ -576,6 +586,7 @@ export type Database = {
           timezone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           country?: string | null
@@ -616,6 +627,7 @@ export type Database = {
           site_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           asset_id: string
           asset_type?: string
@@ -664,6 +676,7 @@ export type Database = {
           site_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -711,6 +724,7 @@ export type Database = {
           site_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -754,7 +768,7 @@ export type Database = {
         Returns: boolean
       }
       validate_entity_links: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           description: string
           entity_id: string
