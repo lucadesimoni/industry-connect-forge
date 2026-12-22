@@ -150,7 +150,7 @@
         ],
         "type": "ExternalReference"
        },
-       "value": "Connected Flight box software",
+       "value": "Edge device software",
        "valueType": "xs:string"
       },
       {
