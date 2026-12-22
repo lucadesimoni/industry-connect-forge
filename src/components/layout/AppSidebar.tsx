@@ -18,7 +18,7 @@ import {
 const navItems = [
   { 
     id: 'uns', 
-    title: 'Plant structure', 
+    title: 'Structure', 
     icon: Network,
     description: 'ISA-95 Unified Namespace'
   },

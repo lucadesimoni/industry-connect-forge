@@ -1,6 +1,9 @@
 // ISA-95 Hierarchy Levels
 export type ISA95Level = 'Enterprise' | 'Site' | 'Area' | 'Line' | 'Cell';
 
+// What a site stands for (lib/domains.ts, ADR 0004)
+export type Domain = 'industry' | 'aviation' | 'building' | 'infrastructure';
+
 // Site (Multi-site support)
 export interface Site {
   id: string;
@@ -32,6 +35,8 @@ export interface UNSNodeMetadata extends Record<string, unknown> {
   rds_location?: string;
   full_rds_designation?: string;
   hierarchy_level?: ISA95Level;
+  /** Set on the Site node only; applies to everything below it. */
+  domain?: Domain;
   is_location_level?: boolean;
   is_asset_level?: boolean;
   data_model?: 'UNS' | 'AAS';
@@ -173,7 +178,7 @@ export interface RDSDesignation {
 export interface TrackedAsset {
   id: string;
   assetId: string; // e.g. "container-000812"
-  assetType: string; // "container", "pallet", "carrier"
+  assetType: string; // see lib/trackedAssetTypes.ts
   description: string;
   currentLocationPath: string | null;
   currentState: string; // "in_transit", "at_rest", "in_use", "maintenance"

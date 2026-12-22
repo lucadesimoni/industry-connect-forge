@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Activity, Pause, Play, PlugZap, Power, Radio, Server } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { UNSNode } from '@/types/industrial';
 import { liveConnection, loadLiveSettings, saveLiveSettings, validateLiveUrl } from '@/lib/liveMqttClient';
 import { useLiveStatus, useLiveUns } from '@/hooks/useLiveUns';
-import type { LiveDevice } from '@/lib/liveUns';
+import { liveScopeForNode, type LiveDevice, type LiveScope } from '@/lib/liveUns';
 import { PublicMqttSample } from './PublicMqttSample';
 
 const MAX_METRICS = 25;
@@ -103,9 +103,15 @@ const DeviceCard = ({ device, now }: { device: LiveDevice; now: number }) => {
  * subscribes; see lib/liveMqttClient.ts and docs/MQTT_BROKER_CONFIGURATION.md.
  */
 export const LiveDataPanel = ({ node, allNodes }: { node: UNSNode; allNodes: UNSNode[] }) => {
+  const scope = useMemo(() => liveScopeForNode(node, allNodes), [node, allNodes]);
+  return <LivePanel scope={scope} publicSample />;
+};
+
+/** Live view of any scope (UNS node or movable asset). */
+export const LivePanel = ({ scope, publicSample = false }: { scope: LiveScope; publicSample?: boolean }) => {
   const { status, error } = useLiveStatus();
   const [paused, setPaused] = useState(false);
-  const { scope, snapshot } = useLiveUns(node, allNodes, paused);
+  const snapshot = useLiveUns(scope, paused);
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
   const connected = status === 'connected' || status === 'reconnecting';
@@ -161,13 +167,13 @@ export const LiveDataPanel = ({ node, allNodes }: { node: UNSNode; allNodes: UNS
             <div className="rounded-md border border-dashed p-3 text-xs text-muted-foreground">
               <p className="mb-1">Waiting for messages on:</p>
               {scope.subscriptions.map(f => <code key={f} className="block break-all">{f}</code>)}
-              {scope.sparkplug.edgePrefix && <p className="mt-1">Sparkplug edge nodes starting with <code>{scope.sparkplug.edgePrefix}</code></p>}
+              {scope.sparkplug?.edgePrefix && <p className="mt-1">Sparkplug edge nodes starting with <code>{scope.sparkplug.edgePrefix}</code></p>}
             </div>
           )}
           {paused && <p className="text-xs text-muted-foreground">Paused – messages are still collected.</p>}
         </>
       )}
-      <PublicMqttSample />
+      {publicSample && <PublicMqttSample />}
     </section>
   );
 };

@@ -1,4 +1,5 @@
-import { UNSNode, ISA95Level, UNSNodeMetadata } from '@/types/industrial';
+import { Domain, UNSNode, ISA95Level, UNSNodeMetadata } from '@/types/industrial';
+import { DEFAULT_DOMAIN, DOMAINS, isDomain } from './domains';
 import {
   SparkplugMessageType,
   buildSparkplugTopic,
@@ -21,16 +22,8 @@ export const isLocationLevel = (level: ISA95Level): boolean => {
 };
 
 // IEC 81346 location object class mapping for ISA-95 levels
-export const getLocationObjectClass = (level: ISA95Level): string => {
-  const mapping: Record<ISA95Level, string> = {
-    'Enterprise': 'ENT',
-    'Site': 'SITE',
-    'Area': 'AREA',
-    'Line': 'LN',
-    'Cell': 'CELL', // Cells should use function/product, but included for fallback
-  };
-  return mapping[level] || 'OBJ';
-};
+export const getLocationObjectClass = (level: ISA95Level, domain: Domain = DEFAULT_DOMAIN): string =>
+  DOMAINS[domain].objectClass[level] || 'OBJ';
 
 // Build the full UNS path from node hierarchy
 export const buildUNSPath = (
@@ -169,6 +162,8 @@ export interface UNSMetadataOptions {
    * re-derived from the node name, so renames and regeneration keep it stable.
    */
   locationCode?: string;
+  /** Domain of a Site node (stored there), or of the site above for the object class. */
+  domain?: Domain;
 }
 
 // Build complete UNS metadata for a node
@@ -260,6 +255,7 @@ export const buildUNSMetadata = (
     // Device-level Sparkplug B topics for machines
     sparkplug_device_topics: deviceSparkplugTopics,
     hierarchy_level: level,
+    ...(level === 'Site' && options.domain ? { domain: options.domain } : {}),
     is_location_level: isLocationLevel(level),
     is_asset_level: isAssetLevel,
     // Note: Data below machine level is managed by AAS submodels
@@ -287,7 +283,7 @@ export const buildLocationRDSDesignation = (
   }
   
   const rdsLocation = normalizeRDSLocation(options.locationCode) || buildRDSLocationCode(level, nodeName, parentNode);
-  const objectClass = getLocationObjectClass(level);
+  const objectClass = getLocationObjectClass(level, options.domain);
   
   return {
     designation: rdsLocation,
@@ -575,6 +571,7 @@ export const regenerateUNSMetadata = (
         : null;
       const metadata = buildUNSMetadata(node.level, node.name, parentNode, current, linkedRDS, extraTopics, {
         locationCode: locationCodeForNode(node.id, rdsList),
+        domain: isDomain(md?.domain) ? md.domain : undefined,
       });
       const idx = current.findIndex(n => n.id === node.id);
       current[idx] = { ...current[idx], metadata };

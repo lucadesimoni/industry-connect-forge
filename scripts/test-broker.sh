@@ -25,7 +25,7 @@ mkcert() { # $1 = CN, $2 = file prefix, $3 = extra extfile line
   openssl x509 -req -in "$2.csr" -CA ca.crt -CAkey ca.key -CAcreateserial -days 1 -out "$2.crt" -extfile "$2.ext" 2>/dev/null
 }
 mkcert localhost server "subjectAltName=DNS:localhost,IP:127.0.0.1"
-for u in edge-stans-hall3-line01 scada-primary track-and-trace uns-reader monitoring intruder; do mkcert "$u" "$u"; done
+for u in edge-stans-hall3-line01 scada-primary track-and-trace mobile-gateway uns-reader monitoring intruder; do mkcert "$u" "$u"; done
 cd - >/dev/null
 
 # --- broker config: the documented files, only paths/port rewritten -------
@@ -100,6 +100,12 @@ check "edge receives commands for its own edge node"       $E "$SP/NCMD/Stans-Ha
 check "edge cannot read commands of another edge node"     $E "$SP/NCMD/Stans-Hall-3-Line_02" scada-primary "$SP/NCMD/Stans-Hall-3-Line_02" no
 check "edge cannot send commands"                          uns-reader "$SP/#" $E "$SP/NCMD/Stans-Hall-3-Line_02" no
 check "track-and-trace publishes asset location"           uns-reader "enterprise/#" track-and-trace "enterprise/locations/Stans/Hall-3/Line_01/assets/box-1" yes
+A="enterprise/assets/urn:x:aircraft:1"
+check "mobile gateway publishes the position of an asset"  uns-reader "enterprise/#" mobile-gateway "$A/telemetry/location" yes
+check "mobile gateway publishes asset events"              uns-reader "enterprise/#" mobile-gateway "$A/events/fault" yes
+check "mobile gateway cannot write locations (Track & Trace)" uns-reader "enterprise/#" mobile-gateway "enterprise/locations/Stans/assets/x" no
+check "mobile gateway cannot publish into a plant"         uns-reader "Pilatus/#" mobile-gateway "Pilatus/Stans/X" no
+check "mobile gateway cannot read anything (no way back)"  mobile-gateway "enterprise/#" track-and-trace "$A/status/state" no
 check "read-only consumer cannot publish"                  scada-primary "$SP/#" uns-reader "$SP/NDATA/Stans-Hall-3-Line_01" no
 check "unknown client (valid cert, no ACL) cannot publish" uns-reader "Pilatus/#" intruder "Pilatus/Stans/Hall-3/Line_01/X" no
 check "unknown client cannot read"                         intruder "Pilatus/#" $E "Pilatus/Stans/Hall-3/Line_01/Y" no

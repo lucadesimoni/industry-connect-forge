@@ -27,7 +27,7 @@ docker compose up -d
 - AAS API for the network: **https://<host>:8443** (login `BASYX_API_USER` / `BASYX_API_PASSWORD` from `.env`)
 - On the host only: BaSyx http://localhost:8081/shells, Web UI http://localhost:3000
 - Broker: `mqtts://localhost:8883`, client certificates per role in `secrets/clients/`
-  (`edge-stans-hall3-line01`, `scada-primary`, `track-and-trace`, `uns-reader`, `monitoring`), CA `secrets/certs/ca.crt`
+  (`edge-stans-hall3-line01`, `scada-primary`, `track-and-trace`, `mobile-gateway`, `uns-reader`, `monitoring`), CA `secrets/certs/ca.crt`
 
 Example consumer: all BaSyx repository events
 

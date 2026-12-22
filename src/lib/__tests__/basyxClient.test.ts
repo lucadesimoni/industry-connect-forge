@@ -56,6 +56,31 @@ describe('pushEnvironment', () => {
     expect(calls).toContainEqual({ method: 'PUT', url: `http://basyx:8081/shells/${encodeAasId('urn:x/aas')}` });
   });
 
+  it('keeps submodels that others added to an existing shell, but not our own removed ones', async () => {
+    const ref = (value: string) => ({ type: 'ModelReference', keys: [{ type: 'Submodel', value }] });
+    const ours = { id: 'urn:x/aas', assetInformation: { globalAssetId: 'urn:x' }, submodels: [ref('urn:x/submodel/A')] };
+    const onServer = { id: 'urn:x/aas', submodels: [ref('urn:x/submodel/A'), ref('urn:x/submodel/Removed'), ref('urn:gateway:sm:OperationalData')] };
+    let put: { submodels: unknown[] } | undefined;
+    const impl: FetchLike = async (_url, init) => {
+      if (init?.method === 'POST') return new Response('', { status: 409 });
+      if (init?.method === 'PUT') { put = JSON.parse(String(init.body)); return new Response(null, { status: 204 }); }
+      return new Response(JSON.stringify(onServer), { status: 200 });
+    };
+    expect(await pushEnvironment('http://b', { assetAdministrationShells: [ours] }, { fetchImpl: impl })).toMatchObject({ updated: 1, failed: 0 });
+    expect(put!.submodels).toEqual([ref('urn:x/submodel/A'), ref('urn:gateway:sm:OperationalData')]);
+  });
+
+  it('does not overwrite an existing shell it cannot read', async () => {
+    const methods: string[] = [];
+    const impl: FetchLike = async (_url, init) => {
+      methods.push(init?.method ?? 'GET');
+      return new Response('', { status: init?.method === 'POST' ? 409 : 403 });
+    };
+    const r = await pushEnvironment('http://b', { assetAdministrationShells: env.assetAdministrationShells }, { fetchImpl: impl });
+    expect(r.failed).toBe(1);
+    expect(methods).toEqual(['POST', 'GET']);
+  });
+
   it('reports server errors and network/CORS failures per element without aborting', async () => {
     const { impl } = fakeServer(new Set(), '/concept-descriptions');
     const r = await pushEnvironment('http://basyx:8081', env, { fetchImpl: impl });

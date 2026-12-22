@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { UNSNode } from '@/types/industrial';
+import { useEffect, useRef, useState } from 'react';
 import { liveConnection, LiveStatus } from '@/lib/liveMqttClient';
-import { liveScopeForNode, LiveSnapshot, LiveStore } from '@/lib/liveUns';
+import { LiveScope, LiveSnapshot, LiveStore } from '@/lib/liveUns';
 
 /** Status of the app-wide live MQTT connection. */
 export const useLiveStatus = () => {
@@ -15,12 +14,11 @@ const EMPTY: LiveSnapshot = { devices: [], topics: [], messages: 0 };
 const REFRESH_MS = 500;
 
 /**
- * Live state of one UNS node: subscribes to the node's scope on the shared
- * connection and keeps the latest values. `paused` freezes the view (messages
+ * Live state of a scope (UNS node or movable asset; keep the object stable
+ * between renders): subscribes on the shared connection and keeps the latest values. `paused` freezes the view (messages
  * are still collected).
  */
-export const useLiveUns = (node: UNSNode, nodes: UNSNode[], paused: boolean) => {
-  const scope = useMemo(() => liveScopeForNode(node, nodes), [node, nodes]);
+export const useLiveUns = (scope: LiveScope, paused: boolean) => {
   const storeRef = useRef(new LiveStore());
   const [snapshot, setSnapshot] = useState<LiveSnapshot>(EMPTY);
 
@@ -45,5 +43,5 @@ export const useLiveUns = (node: UNSNode, nodes: UNSNode[], paused: boolean) => 
     return () => clearInterval(timer);
   }, [paused, scope]);
 
-  return { scope, snapshot };
+  return snapshot;
 };

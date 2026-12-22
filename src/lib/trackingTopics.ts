@@ -1,5 +1,6 @@
 import { TrackedAsset, AssetContextBinding } from '@/types/industrial';
 import { normalizeTopicPath, sanitizeTopicLevel } from './mqttTopics';
+import { telemetryTopicsOf } from './trackedAssetTypes';
 
 /**
  * Generate UNS-compliant topic paths for a tracked asset.
@@ -18,11 +19,7 @@ export function generateAssetTopics(asset: TrackedAsset, bindings: AssetContextB
 
   const identity = `enterprise/assets/${id}`;
 
-  const telemetry = [
-    `${identity}/telemetry/location`,
-    `${identity}/telemetry/temperature`,
-    `${identity}/telemetry/shock`,
-  ];
+  const telemetry = telemetryTopicsOf(asset.assetType).map(t => `${identity}/${t}`);
 
   const status = [
     `${identity}/status/state`,

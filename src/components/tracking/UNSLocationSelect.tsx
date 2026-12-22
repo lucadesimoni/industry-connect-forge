@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useUNSNodes } from '@/hooks/useUNSNodes';
+import { levelLabel } from '@/lib/domains';
 import { locationPathForNode, unsTreePath } from '@/lib/unsContext';
 
 /**
@@ -14,7 +15,7 @@ export const UNSLocationSelect = ({ value, onChange }: { value: string; onChange
     const seen = new Map<string, number>();
     const list = nodes
       .filter(n => n.level !== 'Enterprise')
-      .map(n => ({ id: n.id, path: locationPathForNode(n, nodes), label: unsTreePath(n, nodes), level: n.level }))
+      .map(n => ({ id: n.id, path: locationPathForNode(n, nodes), label: unsTreePath(n, nodes), level: levelLabel(n, nodes) }))
       .filter(o => o.path);
     for (const o of list) seen.set(o.path, (seen.get(o.path) ?? 0) + 1);
     // a path used by several nodes cannot be resolved to one node: do not offer it

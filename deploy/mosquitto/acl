@@ -29,6 +29,14 @@ topic write enterprise/assets/#
 topic write enterprise/locations/#
 topic write enterprise/contexts/#
 
+# --- Edge gateway for movable assets (aircraft, vehicles) --------------------
+# Publishes state, telemetry and events of its assets. No read rule at all: it
+# gets no commands from the broker, so nothing here can reach a vehicle (ADR 0005).
+user mobile-gateway
+topic write enterprise/assets/+/telemetry/#
+topic write enterprise/assets/+/status/#
+topic write enterprise/assets/+/events/#
+
 # --- Eclipse BaSyx AAS Environment (internal listener, password) ------------
 # publishes repository events: aas-repository/{repo}/shells/..., sm-repository/{repo}/submodels/...
 user basyx

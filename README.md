@@ -77,6 +77,7 @@ Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/c
 | Domain | Standard | Implementation |
 |---|---|---|
 | UNS hierarchy | ISA-95 (Enterprise → Site → Area → Line → Cell) | `src/lib/hierarchyUtils.ts` |
+| Domains (industry, aviation, building, infrastructure) | Level names only, [ADR 0004](docs/adr/0004-domains.md) | `src/lib/domains.ts` |
 | MQTT topics | OASIS MQTT 3.1.1 / 5.0 §4.7 | `src/lib/mqttTopics.ts` |
 | Sparkplug B | Eclipse Sparkplug 3.0 (`spBv1.0/{group}/{type}/{edge}[/{device}]`, `spBv1.0/STATE/{host}`) | `src/lib/mqttTopics.ts`, `src/lib/sparkplugPayload.ts` |
 | Asset Administration Shell | IEC 63278, IDTA-01001 (metamodel), IDTA-01005 (AASX), IDTA submodel templates | `src/lib/basyxEnvironment.ts`, `src/lib/aasxPackage.ts`, `src/lib/aasTemplates.ts` |

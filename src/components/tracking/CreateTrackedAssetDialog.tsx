@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useTrackedAssets } from '@/hooks/useTrackedAssets';
 import { useSiteContext } from '@/contexts/SiteContext';
+import { TRACKED_ASSET_TYPES } from '@/lib/trackedAssetTypes';
 import { validateAssetId } from '@/lib/validation';
 import { UNSLocationSelect } from './UNSLocationSelect';
 
@@ -75,11 +76,7 @@ export const CreateTrackedAssetDialog = ({ open, onOpenChange }: CreateTrackedAs
             <Select value={assetType} onValueChange={setAssetType}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="container">Container</SelectItem>
-                <SelectItem value="pallet">Pallet</SelectItem>
-                <SelectItem value="carrier">Carrier</SelectItem>
-                <SelectItem value="sensor">Mobile sensor</SelectItem>
-                <SelectItem value="tool">Tool</SelectItem>
+                {TRACKED_ASSET_TYPES.map(t => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
@@ -89,7 +86,7 @@ export const CreateTrackedAssetDialog = ({ open, onOpenChange }: CreateTrackedAs
           </div>
           <div>
             <Label>Description</Label>
-            <Input placeholder="Transport container for…" value={description} onChange={e => setDescription(e.target.value)} />
+            <Input placeholder={TRACKED_ASSET_TYPES.find(t => t.value === assetType)?.placeholder} value={description} onChange={e => setDescription(e.target.value)} />
           </div>
         </div>
         <DialogFooter>

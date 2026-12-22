@@ -2,6 +2,7 @@ import { Activity, AlertTriangle, ArrowRight, Hash, Network, Package, Radio } fr
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { qualityClass } from './movableStyles';
+import { trackedAssetTypeLabel } from '@/lib/trackedAssetTypes';
 import type { UNSDashboard } from '@/lib/unsContext';
 import type { ISA95Level } from '@/types/industrial';
 
@@ -23,12 +24,14 @@ const Tile = ({ icon: Icon, label, value, hint, alert }: {
  * (structure, AAS, RDS, movable assets and their recorded events), not live
  * broker values: this app does not subscribe to MQTT.
  */
-export const UNSDashboardPanel = ({ dashboard, onSelectAsset }: {
+export const UNSDashboardPanel = ({ dashboard, levelNames, onSelectAsset }: {
   dashboard: UNSDashboard;
+  /** Level names of the node's domain. */
+  levelNames: Record<ISA95Level, string>;
   onSelectAsset?: (trackedAssetId: string) => void;
 }) => {
   const { levelCounts, sparkplug, aas, rds, movable, topics, recentEvents } = dashboard;
-  const structure = LEVEL_ORDER.filter(l => levelCounts[l]).map(l => `${levelCounts[l]} ${l}`).join(' · ');
+  const structure = LEVEL_ORDER.filter(l => levelCounts[l]).map(l => `${levelCounts[l]} ${levelNames[l]}`).join(' · ');
 
   return (
     <section aria-label="Node dashboard" className="space-y-4">
@@ -51,7 +54,7 @@ export const UNSDashboardPanel = ({ dashboard, onSelectAsset }: {
                 <button type="button" className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-muted" onClick={() => onSelectAsset?.(asset.id)}>
                   <Radio className={cn('h-3.5 w-3.5 shrink-0', qualityClass(asset.currentQualityState))} />
                   <span className="min-w-0 flex-1 truncate font-mono" title={asset.assetId}>{asset.assetId}</span>
-                  <Badge variant="outline" className="text-[10px]">{asset.assetType}</Badge>
+                  <Badge variant="outline" className="text-[10px]">{trackedAssetTypeLabel(asset.assetType)}</Badge>
                   <span className="hidden text-muted-foreground sm:inline">{asset.currentState.replace(/_/g, ' ')}</span>
                   {kind === 'subLocation' && <span className="hidden text-muted-foreground md:inline" title={asset.currentLocationPath ?? ''}>sub-location</span>}
                   {asset.currentQualityState !== 'ok' && <Badge variant={asset.currentQualityState === 'blocked' ? 'destructive' : 'outline'} className="text-[10px]">{asset.currentQualityState}</Badge>}

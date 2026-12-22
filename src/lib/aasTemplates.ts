@@ -3,7 +3,7 @@
  * These templates provide pre-configured submodel structures for common use cases.
  */
 
-import { AASProperty, AASValueType } from '@/types/industrial';
+import { AASProperty, AASValueType, Domain } from '@/types/industrial';
 import { StructureMap, structureProperty } from './aasElements';
 
 export interface SubmodelTemplate {
@@ -17,6 +17,8 @@ export interface SubmodelTemplate {
    * collections, lists, MultiLanguageProperties and Files on export.
    */
   properties: Array<Omit<AASProperty, 'id'> & { id?: string }>;
+  /** Set for templates of one domain (lib/domains.ts); others fit every asset. */
+  domain?: Domain;
 }
 
 /**
@@ -77,6 +79,12 @@ export const isDateType = (vt: AASValueType): boolean =>
 export const CUSTOM_SEMANTIC_IDS = {
   OperationalData: 'urn:industry-connect-forge:submodel:OperationalData:1:0',
   Maintenance: 'urn:industry-connect-forge:submodel:Maintenance:1:0',
+  AircraftIdentification: 'urn:industry-connect-forge:submodel:AircraftIdentification:1:0',
+  AircraftUsage: 'urn:industry-connect-forge:submodel:AircraftUsage:1:0',
+  SpaceInformation: 'urn:industry-connect-forge:submodel:SpaceInformation:1:0',
+  IndoorClimate: 'urn:industry-connect-forge:submodel:IndoorClimate:1:0',
+  StructureInformation: 'urn:industry-connect-forge:submodel:StructureInformation:1:0',
+  StructureCondition: 'urn:industry-connect-forge:submodel:StructureCondition:1:0',
 } as const;
 
 /**
@@ -312,6 +320,70 @@ const CONTACT_INFORMATION_TEMPLATE = defineTemplate({
   ],
 });
 
+/**
+ * Templates for one domain. IDTA has no template for these, so they are
+ * custom. No default values: an empty field is a gap, a default would look
+ * like a reading (AGENTS.md).
+ */
+type DomainField = [idShort: string, valueType: AASValueType, description: string, unit?: string];
+const domainTemplate = (domain: Domain, idShort: keyof typeof CUSTOM_SEMANTIC_IDS, description: string, fields: DomainField[]): SubmodelTemplate => ({
+  idShort,
+  semanticId: CUSTOM_SEMANTIC_IDS[idShort],
+  description,
+  standard: 'Custom (not an IDTA template)',
+  domain,
+  properties: fields.map(([id, valueType, text, unit]) => ({ idShort: id, valueType, value: '', description: text, ...(unit ? { unit } : {}) })),
+});
+
+const DOMAIN_TEMPLATES: SubmodelTemplate[] = [
+  domainTemplate('aviation', 'AircraftIdentification', 'What this aircraft is. Not an airworthiness record.', [
+    ['Registration', 'xs:string', 'Registration mark'],
+    ['Icao24Address', 'xs:string', 'ICAO 24-bit aircraft address, hexadecimal'],
+    ['AircraftType', 'xs:string', 'Type or model as in the type certificate data sheet'],
+    ['TypeCertificateHolder', 'xs:string', 'Holder of the type certificate'],
+    ['ManufacturerSerialNumber', 'xs:string', 'Manufacturer serial number (MSN)'],
+    ['YearOfConstruction', 'xs:string', 'Year of construction (YYYY)'],
+    ['TypeCertificateDataSheet', 'xs:anyURI', 'Link to the type certificate data sheet'],
+  ]),
+  domainTemplate('aviation', 'AircraftUsage', 'Hours and landings as reported. The technical log is the record that counts.', [
+    ['Timestamp', 'xs:dateTime', 'Time these values are valid for (UTC)'],
+    ['TotalFlightHours', 'xs:double', 'Flight hours since new', 'h'],
+    ['TotalLandings', 'xs:long', 'Landings since new'],
+    ['NextMaintenanceDue', 'xs:dateTime', 'Next scheduled maintenance'],
+  ]),
+  domainTemplate('building', 'SpaceInformation', 'Master data of a room or zone.', [
+    ['IfcGlobalId', 'xs:string', 'GlobalId of the space in the IFC model'],
+    ['SpaceNumber', 'xs:string', 'Room number'],
+    ['Usage', 'xs:string', 'Use of the space'],
+    ['NetFloorArea', 'xs:double', 'Net floor area', 'm²'],
+    ['ClearHeight', 'xs:double', 'Clear height', 'm'],
+    ['MaximumOccupancy', 'xs:int', 'Permitted number of persons'],
+  ]),
+  domainTemplate('building', 'IndoorClimate', 'Latest indoor climate of a room or zone.', [
+    ['Timestamp', 'xs:dateTime', 'Time of measurement (UTC)'],
+    ['AirTemperature', 'xs:double', 'Air temperature', '°C'],
+    ['AirTemperatureSetpoint', 'xs:double', 'Set point of the air temperature', '°C'],
+    ['RelativeHumidity', 'xs:double', 'Relative humidity', '%'],
+    ['CO2Concentration', 'xs:double', 'CO2 concentration', 'ppm'],
+    ['Occupied', 'xs:boolean', 'Space is in use'],
+  ]),
+  domainTemplate('infrastructure', 'StructureInformation', 'Master data of a bridge, tunnel, station or other structure.', [
+    ['IfcGlobalId', 'xs:string', 'GlobalId of the structure in the IFC model'],
+    ['StructureType', 'xs:string', 'Kind of structure'],
+    ['LinearReference', 'xs:string', 'Place on the network, e.g. route and kilometre'],
+    ['Latitude', 'xs:double', 'Latitude, WGS 84', '°'],
+    ['Longitude', 'xs:double', 'Longitude, WGS 84', '°'],
+    ['YearOfConstruction', 'xs:string', 'Year of construction (YYYY)'],
+  ]),
+  domainTemplate('infrastructure', 'StructureCondition', 'Result of the latest inspection.', [
+    ['LastInspectionDate', 'xs:date', 'Date of the latest inspection'],
+    ['NextInspectionDue', 'xs:date', 'Next inspection due'],
+    ['ConditionRating', 'xs:string', 'Rating as given by the inspector'],
+    ['RatingScale', 'xs:string', 'Scale or guideline the rating belongs to'],
+    ['InspectionReport', 'xs:anyURI', 'Link to the report'],
+  ]),
+];
+
 export const SUBMODEL_TEMPLATES: SubmodelTemplate[] = [
   NAMEPLATE_TEMPLATE,
   TECHNICAL_DATA_TEMPLATE,
@@ -319,6 +391,7 @@ export const SUBMODEL_TEMPLATES: SubmodelTemplate[] = [
   CONTACT_INFORMATION_TEMPLATE,
   OPERATIONAL_DATA_TEMPLATE,
   MAINTENANCE_TEMPLATE,
+  ...DOMAIN_TEMPLATES,
 ];
 
 /**

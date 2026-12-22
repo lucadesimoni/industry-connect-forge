@@ -58,7 +58,7 @@ const ADD_LABEL: Record<string, string> = {
 };
 
 const PAGE_INFO: Record<string, { title: string; hint: string }> = {
-  uns: { title: 'Plant structure', hint: 'Pick a site, area, line or cell to see its assets, codes and live MQTT topics.' },
+  uns: { title: 'Structure', hint: 'Plants, airfields, buildings and infrastructure. Pick a node to see its assets, codes and live MQTT topics.' },
   aas: { title: 'Assets', hint: 'Pick an asset to see where it sits, what data is missing, and to export it.' },
   rds: { title: 'Designations', hint: 'IEC 81346 codes for functions, products and locations, and what they are linked to.' },
   tracking: { title: 'Track and Trace', hint: 'Pick a movable item to see its journey, then move it or record a quality issue.' },

@@ -8,6 +8,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useUNSNodes } from '@/hooks/useUNSNodes';
 import { useState, useMemo } from 'react';
+import { DEFAULT_DOMAIN, DOMAINS, domainOfNode, levelLabel } from '@/lib/domains';
 import { UNSDialog } from './UNSDialog';
 import { getEntitiesAtLocation } from '@/lib/relationshipValidation';
 import { useAuditLogs } from '@/hooks/useAuditLogs';
@@ -75,6 +76,7 @@ export const UNSDetailPanel = ({ node, allNodes, aasList = [], rdsList = [], pla
     }
   };
 
+  const domain = domainOfNode(node, allNodes);
   const isAssetLevel = node.metadata?.is_asset_level === true;
 
   return (
@@ -91,7 +93,8 @@ export const UNSDetailPanel = ({ node, allNodes, aasList = [], rdsList = [], pla
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <CardTitle className="text-xl">{node.name}</CardTitle>
-              <Badge variant="secondary" className="font-mono text-xs">{node.level}</Badge>
+              <Badge variant="secondary" className="font-mono text-xs">{levelLabel(node, allNodes)}</Badge>
+              {domain !== DEFAULT_DOMAIN && DOMAINS[domain].label !== levelLabel(node, allNodes) && <Badge variant="outline" className="text-xs">{DOMAINS[domain].label}</Badge>}
               {isAssetLevel && (
                 <Badge variant="outline" className="text-xs gap-1">
                   <Server className="h-3 w-3" />
@@ -113,7 +116,7 @@ export const UNSDetailPanel = ({ node, allNodes, aasList = [], rdsList = [], pla
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <UNSDashboardPanel dashboard={dashboard} onSelectAsset={onSelectTrackedAsset} />
+        <UNSDashboardPanel levelNames={DOMAINS[domain].levels} dashboard={dashboard} onSelectAsset={onSelectTrackedAsset} />
 
         <Separator />
 
@@ -191,6 +194,11 @@ export const UNSDetailPanel = ({ node, allNodes, aasList = [], rdsList = [], pla
           <div>
             <p className="text-sm text-muted-foreground mb-1">ISA-95 Level</p>
             <Badge variant="secondary" className="font-mono">{node.level}</Badge>
+            {domain !== DEFAULT_DOMAIN && (
+              <p className="mt-1 text-xs text-muted-foreground">
+                {DOMAINS[domain].label}: {levelLabel(node, allNodes)}{DOMAINS[domain].ifc?.[node.level] ? ` (${DOMAINS[domain].ifc[node.level]})` : ''}
+              </p>
+            )}
           </div>
           <div>
             <p className="text-sm text-muted-foreground mb-1">Data Model</p>
@@ -282,7 +290,7 @@ export const UNSDetailPanel = ({ node, allNodes, aasList = [], rdsList = [], pla
 
         <div>
           <p className="text-sm text-muted-foreground mb-1">Parent node</p>
-          <p className="text-sm">{parent ? `${parent.name} (${parent.level})` : 'None (top level)'}</p>
+          <p className="text-sm">{parent ? `${parent.name} (${levelLabel(parent, allNodes)})` : 'None (top level)'}</p>
         </div>
 
         <Separator />

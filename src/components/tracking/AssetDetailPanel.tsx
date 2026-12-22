@@ -3,6 +3,7 @@ import { useTrackedAssets } from '@/hooks/useTrackedAssets';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { AssetLivePanel } from './AssetLivePanel';
 import { AssetJourneyTimeline } from './AssetJourneyTimeline';
 import { generateAssetTopics } from '@/lib/trackingTopics';
 import { Button } from '@/components/ui/button';
@@ -40,6 +41,7 @@ export const AssetDetailPanel = ({ asset }: AssetDetailPanelProps) => {
           <TabsTrigger value="events">Events ({events.length})</TabsTrigger>
           <TabsTrigger value="contexts">Contexts ({bindings.filter(b => b.isActive).length})</TabsTrigger>
           <TabsTrigger value="topics">Topics</TabsTrigger>
+          <TabsTrigger value="live">Live</TabsTrigger>
         </TabsList>
 
         <TabsContent value="events">
@@ -111,6 +113,10 @@ export const AssetDetailPanel = ({ asset }: AssetDetailPanelProps) => {
           </Card>
         </TabsContent>
 
+        <TabsContent value="live">
+          <Card><CardContent className="p-4"><AssetLivePanel asset={asset} /></CardContent></Card>
+        </TabsContent>
+
         <TabsContent value="topics">
           <Card>
             <CardContent className="p-4">
@@ -119,12 +125,12 @@ export const AssetDetailPanel = ({ asset }: AssetDetailPanelProps) => {
                   <p className="text-xs font-semibold text-muted-foreground mb-1">Identity</p>
                   <code className="text-sm font-mono bg-muted px-2 py-1 rounded block">{topics.identity}</code>
                 </div>
-                <div>
+                {topics.telemetry.length > 0 && <div>
                   <p className="text-xs font-semibold text-muted-foreground mb-1">Telemetry</p>
                   {topics.telemetry.map(t => (
                     <code key={t} className="text-sm font-mono bg-muted px-2 py-1 rounded block mb-1">{t}</code>
                   ))}
-                </div>
+                </div>}
                 <div>
                   <p className="text-xs font-semibold text-muted-foreground mb-1">Status</p>
                   {topics.status.map(t => (

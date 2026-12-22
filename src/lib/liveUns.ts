@@ -13,7 +13,7 @@
  */
 import { UNSNode } from '@/types/industrial';
 import { generateAssetSparkplugTopics, generateSparkplugBTopic } from './hierarchyUtils';
-import { normalizeTopicPath, parseSparkplugTopic, topicMatchesFilter } from './mqttTopics';
+import { normalizeTopicPath, parseSparkplugTopic, sanitizeTopicLevel, topicMatchesFilter } from './mqttTopics';
 import { decodeSparkplugPayload, SparkplugValue } from './sparkplugDecode';
 import { locationTopicForNode, unsTreePath } from './unsContext';
 
@@ -21,7 +21,8 @@ export interface LiveScope {
   subscriptions: string[];
   /** Topic belongs to the node (broad Sparkplug subscriptions are narrowed here). */
   accepts: (topic: string) => boolean;
-  sparkplug: { groupId: string; edgeNodeId?: string; deviceId?: string; edgePrefix?: string };
+  /** Not set for movable assets: they do not speak Sparkplug (ADR 0005). */
+  sparkplug?: { groupId: string; edgeNodeId?: string; deviceId?: string; edgePrefix?: string };
 }
 
 /**
@@ -41,7 +42,7 @@ export function liveScopeForNode(node: UNSNode, nodes: UNSNode[]): LiveScope {
   const path = unsTreePath(node, nodes);
   const unsTopic = normalizeTopicPath(path);
   const subscriptions = [`${unsTopic}/#`];
-  let sparkplug: LiveScope['sparkplug'];
+  let sparkplug: NonNullable<LiveScope['sparkplug']>;
 
   if (node.level === 'Line') {
     const t = idsOf(generateSparkplugBTopic(path, 'NDATA'));
@@ -74,6 +75,12 @@ export function liveScopeForNode(node: UNSNode, nodes: UNSNode[]): LiveScope {
     return !sparkplug.edgePrefix || (sp.edgeNodeId ?? '').startsWith(sparkplug.edgePrefix);
   };
   return { subscriptions, accepts, sparkplug };
+}
+
+/** Everything one movable asset publishes: `enterprise/assets/{id}/#` (ADR 0002). */
+export function liveScopeForAsset(assetId: string): LiveScope {
+  const filter = `enterprise/assets/${sanitizeTopicLevel(assetId) || 'unknown'}/#`;
+  return { subscriptions: [filter], accepts: topic => topicMatchesFilter(filter, topic) };
 }
 
 // ---------------------------------------------------------------------------

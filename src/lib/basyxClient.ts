@@ -4,7 +4,8 @@
  * Eclipse BaSyx AAS Environment (deploy/docker-compose.yml).
  *
  * Push semantics (idempotent): POST the element; if it already exists (409)
- * replace it with PUT /{collection}/{base64url(id)}. Submodels and concept
+ * replace it with PUT /{collection}/{base64url(id)}. References that others
+ * (e.g. an edge gateway) added to an existing shell are kept. Submodels and concept
  * descriptions are pushed before the shells that reference them.
  */
 import { AAS } from '@/types/industrial';
@@ -82,6 +83,23 @@ const errorText = async (res: Response): Promise<string> => {
   }
 };
 
+/**
+ * A shell on the server may carry submodels of others: an edge gateway adds
+ * operating data, a supplier adds documents. A PUT with our list alone would
+ * silently cut those off. Kept is every reference that is not one of our own
+ * submodels, so a submodel removed in the app still disappears.
+ */
+export function keepForeignSubmodels(ours: AasJson, existing: AasJson): AasJson {
+  const idOf = (ref: AasJson): string | undefined => ref?.keys?.[ref.keys.length - 1]?.value;
+  const own = `${String(ours.assetInformation?.globalAssetId ?? '').replace(/\/$/, '')}/submodel/`;
+  const known = new Set((ours.submodels ?? []).map(idOf));
+  const foreign = (Array.isArray(existing?.submodels) ? existing.submodels : []).filter((ref: AasJson) => {
+    const id = idOf(ref);
+    return id !== undefined && !known.has(id) && !(ours.assetInformation?.globalAssetId && id.startsWith(own));
+  });
+  return foreign.length ? { ...ours, submodels: [...(ours.submodels ?? []), ...foreign] } : ours;
+}
+
 async function upsert(
   baseUrl: string,
   kind: PushItemResult['kind'],
@@ -99,7 +117,14 @@ async function upsert(
     if (created.status !== 409) {
       return { kind, id, outcome: 'failed', status: created.status, message: await errorText(created) };
     }
-    const updated = await fetchImpl(`${baseUrl}/${collection}/${encodeAasId(id)}`, { method: 'PUT', headers, body });
+    let replacement = body;
+    if (kind === 'AssetAdministrationShell') {
+      // without knowing what is there, do not overwrite it
+      const current = await fetchImpl(`${baseUrl}/${collection}/${encodeAasId(id)}`, { headers: requestHeaders(credentials) });
+      if (!current.ok) return { kind, id, outcome: 'failed', status: current.status, message: await errorText(current) };
+      replacement = JSON.stringify(keepForeignSubmodels(element, await current.json()));
+    }
+    const updated = await fetchImpl(`${baseUrl}/${collection}/${encodeAasId(id)}`, { method: 'PUT', headers, body: replacement });
     if (updated.ok) return { kind, id, outcome: 'updated', status: updated.status };
     return { kind, id, outcome: 'failed', status: updated.status, message: await errorText(updated) };
   } catch (err) {

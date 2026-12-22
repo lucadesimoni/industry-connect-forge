@@ -4,6 +4,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
+import { levelLabel } from '@/lib/domains';
+import { trackedAssetTypeLabel } from '@/lib/trackedAssetTypes';
 import { cn } from '@/lib/utils';
 
 interface AssetListProps {
@@ -79,10 +81,10 @@ export const AssetList = ({ assets, selectedAssetId, onSelectAsset, unsNodes = [
                   onClick={() => onSelectAsset(a.id)}
                 >
                   <TableCell className="font-mono text-sm break-all">{a.assetId}</TableCell>
-                  <TableCell className="capitalize">{a.assetType}</TableCell>
+                  <TableCell>{trackedAssetTypeLabel(a.assetType)}</TableCell>
                   <TableCell className="max-w-[22rem]">
                     {nodeOf.get(a.id) ? (
-                      <span className="flex items-center gap-1.5 text-sm"><span className="truncate">{nodeOf.get(a.id)!.name}</span><Badge variant="outline" className="text-[10px] text-muted-foreground">{nodeOf.get(a.id)!.level}</Badge></span>
+                      <span className="flex items-center gap-1.5 text-sm"><span className="truncate">{nodeOf.get(a.id)!.name}</span><Badge variant="outline" className="text-[10px] text-muted-foreground">{levelLabel(nodeOf.get(a.id)!, unsNodes)}</Badge></span>
                     ) : a.currentLocationPath ? (
                       <span className="text-xs text-yellow-600 dark:text-yellow-500">Not in the UNS</span>
                     ) : null}

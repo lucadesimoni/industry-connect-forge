@@ -22,6 +22,7 @@ import {
   normalizeLegacyValueType,
   SubmodelTemplate,
 } from '@/lib/aasTemplates';
+import { DOMAINS, DOMAIN_KEYS } from '@/lib/domains';
 import { useCustomTemplates } from '@/hooks/useCustomTemplates';
 import { SaveTemplateDialog } from '@/components/aas/SaveTemplateDialog';
 
@@ -219,7 +220,7 @@ export const AASSubmodelDialog = ({ open, onOpenChange, submodel, onSave }: AASS
                 IDTA Standard Templates
               </Label>
               <div className="flex flex-wrap gap-2">
-                {SUBMODEL_TEMPLATES.map(t => (
+                {SUBMODEL_TEMPLATES.filter(t => !t.domain).map(t => (
                   <Button
                     key={t.idShort}
                     type="button"
@@ -233,6 +234,18 @@ export const AASSubmodelDialog = ({ open, onOpenChange, submodel, onSave }: AASS
                   </Button>
                 ))}
               </div>
+
+              {/* Templates of one domain */}
+              {DOMAIN_KEYS.filter(d => SUBMODEL_TEMPLATES.some(t => t.domain === d)).map(d => (
+                <div key={d} className="flex flex-wrap items-center gap-2">
+                  <span className="w-full text-xs text-muted-foreground sm:w-28">{DOMAINS[d].label}</span>
+                  {SUBMODEL_TEMPLATES.filter(t => t.domain === d).map(t => (
+                    <Button key={t.idShort} type="button" variant="outline" size="sm" className="text-xs" title={t.description} onClick={() => applyTemplate(t)}>
+                      {t.idShort}
+                    </Button>
+                  ))}
+                </div>
+              ))}
 
               {/* Custom Templates */}
               {customTemplates.length > 0 && (

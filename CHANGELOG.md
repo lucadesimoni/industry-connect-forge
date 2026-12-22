@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-22 – Aircraft, smart buildings and infrastructure
+
+- **Domains:** a site is now a plant, an airfield, a building or infrastructure. The levels take the names of that field (e.g. Building → Storey → Room). Topics, codes and existing data do not change ([ADR 0004](docs/adr/0004-domains.md)).
+- **Aircraft, vehicles and edge devices** as movable assets. **Needs the migration** `20261222000000_tracked_asset_types_aircraft.sql`; until it is applied, the database refuses these three types.
+- **Six submodel templates** for aircraft, rooms and structures. All custom, all without default values.
+- **Live view for movable assets:** tab *Live* on every asset, read-only.
+- **Push to BaSyx keeps foreign submodels:** before, a push removed references that a gateway or supplier had added to the same shell.
+- **Broker role `mobile-gateway`** for gateways of aircraft and vehicles: writes asset data, reads nothing ([ADR 0005](docs/adr/0005-edge-gateways-for-movable-assets.md)).
+- **Tests:** 192 unit tests, 29 broker checks with real certificates and access rules, screens checked in the browser with example data.
+- **CI works again:** `package-lock.json` did not match `package.json`, so every job stopped at `npm ci`.
+
 ## 2026-11-16 (3) – Live MQTT view in the UNS
 
 - **Live data on every UNS node:** connects from the browser to the broker over secure WebSockets (`wss://…:8884`) as the read-only `uns-viewer`, and shows:

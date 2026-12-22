@@ -1,0 +1,984 @@
+{
+ "assetAdministrationShells": [
+  {
+   "assetInformation": {
+    "assetKind": "Instance",
+    "globalAssetId": "urn:example:fleet:edge-device:box-7",
+    "specificAssetIds": [
+     {
+      "name": "serialNumber",
+      "value": "10000000abcdef01"
+     },
+     {
+      "name": "boxId",
+      "value": "box-7"
+     }
+    ]
+   },
+   "description": [
+    {
+     "language": "en",
+     "text": "EdgeDevice connectivity box (edge device)"
+    }
+   ],
+   "id": "urn:example:fleet:aas:edge-device:box-7",
+   "idShort": "EdgeDevice_box_7",
+   "modelType": "AssetAdministrationShell",
+   "submodels": [
+    {
+     "keys": [
+      {
+       "type": "Submodel",
+       "value": "urn:example:fleet:sm:edge-device:box-7:SoftwareNameplate"
+      }
+     ],
+     "type": "ModelReference"
+    },
+    {
+     "keys": [
+      {
+       "type": "Submodel",
+       "value": "urn:example:fleet:sm:edge-device:box-7:EdgeDeviceStatus"
+      }
+     ],
+     "type": "ModelReference"
+    },
+    {
+     "keys": [
+      {
+       "type": "Submodel",
+       "value": "urn:example:fleet:sm:edge-device:box-7:HierarchicalStructures"
+      }
+     ],
+     "type": "ModelReference"
+    },
+    {
+     "keys": [
+      {
+       "type": "Submodel",
+       "value": "urn:example:fleet:sm:edge-device:box-7:Nameplate"
+      }
+     ],
+     "type": "ModelReference"
+    }
+   ]
+  },
+  {
+   "assetInformation": {
+    "assetKind": "Instance",
+    "globalAssetId": "urn:example:fleet:aircraft:X-ABC1",
+    "specificAssetIds": [
+     {
+      "name": "registration",
+      "value": "X-ABC1"
+     },
+     {
+      "name": "icao24",
+      "value": "4B0001"
+     }
+    ]
+   },
+   "description": [
+    {
+     "language": "en",
+     "text": "Aircraft X-ABC1 (Pilatus PC-24), as reported by its EdgeDevice; not an airworthiness record"
+    }
+   ],
+   "id": "urn:example:fleet:aas:aircraft:X-ABC1",
+   "idShort": "Aircraft_X_ABC1",
+   "modelType": "AssetAdministrationShell",
+   "submodels": [
+    {
+     "keys": [
+      {
+       "type": "Submodel",
+       "value": "urn:example:fleet:sm:aircraft:X-ABC1:HierarchicalStructures"
+      }
+     ],
+     "type": "ModelReference"
+    },
+    {
+     "keys": [
+      {
+       "type": "Submodel",
+       "value": "urn:example:fleet:sm:aircraft:X-ABC1:AircraftOperationalData"
+      }
+     ],
+     "type": "ModelReference"
+    }
+   ]
+  }
+ ],
+ "submodels": [
+  {
+   "id": "urn:example:fleet:sm:edge-device:box-7:SoftwareNameplate",
+   "idShort": "SoftwareNameplate",
+   "kind": "Instance",
+   "modelType": "Submodel",
+   "semanticId": {
+    "keys": [
+     {
+      "type": "GlobalReference",
+      "value": "https://admin-shell.io/idta/SoftwareNameplate/1/0"
+     }
+    ],
+    "type": "ExternalReference"
+   },
+   "submodelElements": [
+    {
+     "idShort": "SoftwareNameplateInstance",
+     "modelType": "SubmodelElementCollection",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://admin-shell.io/idta/SoftwareNameplate/1/0/SoftwareNameplate/SoftwareNameplateInstance"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": [
+      {
+       "idShort": "InstanceName",
+       "modelType": "Property",
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "https://admin-shell.io/idta/SoftwareNameplate/1/0/SoftwareNameplate/SoftwareNameplateInstance/InstanceName"
+         }
+        ],
+        "type": "ExternalReference"
+       },
+       "value": "Connected Flight box software",
+       "valueType": "xs:string"
+      },
+      {
+       "idShort": "InstalledVersion",
+       "modelType": "Property",
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "https://admin-shell.io/idta/SoftwareNameplate/1/0/SoftwareNameplate/SoftwareNameplateInstance/InstalledVersion"
+         }
+        ],
+        "type": "ExternalReference"
+       },
+       "value": "0.8.0",
+       "valueType": "xs:string"
+      },
+      {
+       "idShort": "InstallationDate",
+       "modelType": "Property",
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "https://admin-shell.io/idta/SoftwareNameplate/1/0/SoftwareNameplate/SoftwareNameplateInstance/InstallationDate"
+         }
+        ],
+        "type": "ExternalReference"
+       },
+       "value": "2026-11-08",
+       "valueType": "xs:date"
+      },
+      {
+       "idShort": "InstalledModules",
+       "modelType": "SubmodelElementCollection",
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "https://admin-shell.io/idta/SoftwareNameplate/1/0/SoftwareNameplate/SoftwareNameplateInstance/InstalledModules"
+         }
+        ],
+        "type": "ExternalReference"
+       },
+       "value": [
+        {
+         "idShort": "InstalledModule01",
+         "modelType": "Property",
+         "semanticId": {
+          "keys": [
+           {
+            "type": "GlobalReference",
+            "value": "https://admin-shell.io/idta/SoftwareNameplate/1/0/SoftwareNameplate/SoftwareNameplateInstance/InstalledModule"
+           }
+          ],
+          "type": "ExternalReference"
+         },
+         "value": "pc24-ops 1.1.0",
+         "valueType": "xs:string"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urn:example:fleet:sm:edge-device:box-7:EdgeDeviceStatus",
+   "idShort": "EdgeDeviceStatus",
+   "kind": "Instance",
+   "modelType": "Submodel",
+   "semanticId": {
+    "keys": [
+     {
+      "type": "GlobalReference",
+      "value": "https://example.org/submodel/EdgeDeviceStatus/1/0"
+     }
+    ],
+    "type": "ExternalReference"
+   },
+   "submodelElements": [
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Last message received on the ground (UTC)"
+      }
+     ],
+     "idShort": "LastContact",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/EdgeDeviceStatus/1/0/LastContact"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "2026-11-08T12:13:19Z",
+     "valueType": "xs:dateTime"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Hardware part number"
+      }
+     ],
+     "idShort": "HardwarePartNumber",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/EdgeDeviceStatus/1/0/HardwarePartNumber"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "EDGE-1",
+     "valueType": "xs:string"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Radio link of the last message"
+      }
+     ],
+     "idShort": "Link",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/EdgeDeviceStatus/1/0/Link"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "cellular",
+     "valueType": "xs:string"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Fitted modules"
+      }
+     ],
+     "idShort": "Modules",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/EdgeDeviceStatus/1/0/Modules"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "gnss, imu",
+     "valueType": "xs:string"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "State of the update process on the box"
+      }
+     ],
+     "idShort": "UpdateState",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/EdgeDeviceStatus/1/0/UpdateState"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "Idle",
+     "valueType": "xs:string"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Result of the last installation"
+      }
+     ],
+     "idShort": "LastUpdateResult",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/EdgeDeviceStatus/1/0/LastUpdateResult"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "ok 0.8.0",
+     "valueType": "xs:string"
+    }
+   ]
+  },
+  {
+   "id": "urn:example:fleet:sm:edge-device:box-7:HierarchicalStructures",
+   "idShort": "HierarchicalStructures",
+   "kind": "Instance",
+   "modelType": "Submodel",
+   "semanticId": {
+    "keys": [
+     {
+      "type": "GlobalReference",
+      "value": "https://admin-shell.io/idta/HierarchicalStructures/1/1/Submodel"
+     }
+    ],
+    "type": "ExternalReference"
+   },
+   "submodelElements": [
+    {
+     "entityType": "SelfManagedEntity",
+     "globalAssetId": "urn:example:fleet:edge-device:box-7",
+     "idShort": "EntryNode",
+     "modelType": "Entity",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://admin-shell.io/idta/HierarchicalStructures/EntryNode/1/0"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "statements": [
+      {
+       "entityType": "SelfManagedEntity",
+       "globalAssetId": "urn:example:fleet:aircraft:X-ABC1",
+       "idShort": "Aircraft_X_ABC1",
+       "modelType": "Entity",
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "https://admin-shell.io/idta/HierarchicalStructures/Node/1/0"
+         }
+        ],
+        "type": "ExternalReference"
+       }
+      },
+      {
+       "first": {
+        "keys": [
+         {
+          "type": "Submodel",
+          "value": "urn:example:fleet:sm:edge-device:box-7:HierarchicalStructures"
+         },
+         {
+          "type": "Entity",
+          "value": "EntryNode"
+         }
+        ],
+        "type": "ModelReference"
+       },
+       "idShort": "IsPartOf_Aircraft_X_ABC1",
+       "modelType": "RelationshipElement",
+       "second": {
+        "keys": [
+         {
+          "type": "Submodel",
+          "value": "urn:example:fleet:sm:edge-device:box-7:HierarchicalStructures"
+         },
+         {
+          "type": "Entity",
+          "value": "EntryNode"
+         },
+         {
+          "type": "Entity",
+          "value": "Aircraft_X_ABC1"
+         }
+        ],
+        "type": "ModelReference"
+       },
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "https://admin-shell.io/idta/HierarchicalStructures/IsPartOf/1/0"
+         }
+        ],
+        "type": "ExternalReference"
+       }
+      }
+     ]
+    },
+    {
+     "idShort": "ArcheType",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://admin-shell.io/idta/HierarchicalStructures/ArcheType/1/0"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "OneUp",
+     "valueType": "xs:string"
+    }
+   ]
+  },
+  {
+   "id": "urn:example:fleet:sm:edge-device:box-7:Nameplate",
+   "idShort": "Nameplate",
+   "kind": "Instance",
+   "modelType": "Submodel",
+   "semanticId": {
+    "keys": [
+     {
+      "type": "GlobalReference",
+      "value": "https://admin-shell.io/idta/nameplate/3/0/Nameplate"
+     }
+    ],
+    "type": "ExternalReference"
+   },
+   "submodelElements": [
+    {
+     "idShort": "URIOfTheProduct",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "0112/2///61987#ABN590#002"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "https://example.com/edge-device/10000000abcdef01",
+     "valueType": "xs:anyURI"
+    },
+    {
+     "idShort": "ManufacturerName",
+     "modelType": "MultiLanguageProperty",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "0112/2///61987#ABA565#009"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": [
+      {
+       "language": "en",
+       "text": "EXAMPLE"
+      }
+     ]
+    },
+    {
+     "idShort": "ManufacturerProductDesignation",
+     "modelType": "MultiLanguageProperty",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "0112/2///61987#ABA567#009"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": [
+      {
+       "language": "en",
+       "text": "EdgeDevice"
+      }
+     ]
+    },
+    {
+     "idShort": "AddressInformation",
+     "modelType": "SubmodelElementCollection",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://admin-shell.io/zvei/nameplate/1/0/ContactInformations/AddressInformation"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": [
+      {
+       "idShort": "Street",
+       "modelType": "MultiLanguageProperty",
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "0173-1#02-AAO128#002"
+         }
+        ],
+        "type": "ExternalReference"
+       },
+       "value": [
+        {
+         "language": "en",
+         "text": "EXAMPLE 1"
+        }
+       ]
+      },
+      {
+       "idShort": "Zipcode",
+       "modelType": "MultiLanguageProperty",
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "0173-1#02-AAO129#002"
+         }
+        ],
+        "type": "ExternalReference"
+       },
+       "value": [
+        {
+         "language": "en",
+         "text": "0000"
+        }
+       ]
+      },
+      {
+       "idShort": "CityTown",
+       "modelType": "MultiLanguageProperty",
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "0173-1#02-AAO132#002"
+         }
+        ],
+        "type": "ExternalReference"
+       },
+       "value": [
+        {
+         "language": "en",
+         "text": "EXAMPLE"
+        }
+       ]
+      },
+      {
+       "idShort": "NationalCode",
+       "modelType": "MultiLanguageProperty",
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "0173-1#02-AAO134#002"
+         }
+        ],
+        "type": "ExternalReference"
+       },
+       "value": [
+        {
+         "language": "en",
+         "text": "CH"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "idShort": "OrderCodeOfManufacturer",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "0112/2///61987#ABA950#008"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "EDGE-1",
+     "valueType": "xs:string"
+    },
+    {
+     "idShort": "HardwareVersion",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "0112/2///61987#ABA926#008"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "EDGE-1",
+     "valueType": "xs:string"
+    },
+    {
+     "idShort": "SoftwareVersion",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "0112/2///61987#ABA601#008"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "0.8.0",
+     "valueType": "xs:string"
+    },
+    {
+     "idShort": "SerialNumber",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "0112/2///61987#ABA951#009"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "10000000abcdef01",
+     "valueType": "xs:string"
+    }
+   ]
+  },
+  {
+   "id": "urn:example:fleet:sm:aircraft:X-ABC1:HierarchicalStructures",
+   "idShort": "HierarchicalStructures",
+   "kind": "Instance",
+   "modelType": "Submodel",
+   "semanticId": {
+    "keys": [
+     {
+      "type": "GlobalReference",
+      "value": "https://admin-shell.io/idta/HierarchicalStructures/1/1/Submodel"
+     }
+    ],
+    "type": "ExternalReference"
+   },
+   "submodelElements": [
+    {
+     "entityType": "SelfManagedEntity",
+     "globalAssetId": "urn:example:fleet:aircraft:X-ABC1",
+     "idShort": "EntryNode",
+     "modelType": "Entity",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://admin-shell.io/idta/HierarchicalStructures/EntryNode/1/0"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "statements": [
+      {
+       "entityType": "SelfManagedEntity",
+       "globalAssetId": "urn:example:fleet:edge-device:box-7",
+       "idShort": "EdgeDevice_box_7",
+       "modelType": "Entity",
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "https://admin-shell.io/idta/HierarchicalStructures/Node/1/0"
+         }
+        ],
+        "type": "ExternalReference"
+       }
+      },
+      {
+       "first": {
+        "keys": [
+         {
+          "type": "Submodel",
+          "value": "urn:example:fleet:sm:aircraft:X-ABC1:HierarchicalStructures"
+         },
+         {
+          "type": "Entity",
+          "value": "EntryNode"
+         }
+        ],
+        "type": "ModelReference"
+       },
+       "idShort": "HasPart_EdgeDevice_box_7",
+       "modelType": "RelationshipElement",
+       "second": {
+        "keys": [
+         {
+          "type": "Submodel",
+          "value": "urn:example:fleet:sm:aircraft:X-ABC1:HierarchicalStructures"
+         },
+         {
+          "type": "Entity",
+          "value": "EntryNode"
+         },
+         {
+          "type": "Entity",
+          "value": "EdgeDevice_box_7"
+         }
+        ],
+        "type": "ModelReference"
+       },
+       "semanticId": {
+        "keys": [
+         {
+          "type": "GlobalReference",
+          "value": "https://admin-shell.io/idta/HierarchicalStructures/HasPart/1/0"
+         }
+        ],
+        "type": "ExternalReference"
+       }
+      }
+     ]
+    },
+    {
+     "idShort": "ArcheType",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://admin-shell.io/idta/HierarchicalStructures/ArcheType/1/0"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "OneDown",
+     "valueType": "xs:string"
+    }
+   ]
+  },
+  {
+   "id": "urn:example:fleet:sm:aircraft:X-ABC1:AircraftOperationalData",
+   "idShort": "AircraftOperationalData",
+   "kind": "Instance",
+   "modelType": "Submodel",
+   "semanticId": {
+    "keys": [
+     {
+      "type": "GlobalReference",
+      "value": "https://example.org/submodel/AircraftOperationalData/1/0"
+     }
+    ],
+    "type": "ExternalReference"
+   },
+   "submodelElements": [
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Time of these values, from the box (UTC)"
+      }
+     ],
+     "idShort": "Timestamp",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/AircraftOperationalData/1/0/Timestamp"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "2026-11-08T12:13:10Z",
+     "valueType": "xs:dateTime"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Latitude, degrees, WGS 84"
+      }
+     ],
+     "idShort": "Latitude",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/AircraftOperationalData/1/0/Latitude"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "46.97",
+     "valueType": "xs:double"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Longitude, degrees, WGS 84"
+      }
+     ],
+     "idShort": "Longitude",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/AircraftOperationalData/1/0/Longitude"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "8.39",
+     "valueType": "xs:double"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Altitude, ft"
+      }
+     ],
+     "idShort": "Altitude",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/AircraftOperationalData/1/0/Altitude"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "5000",
+     "valueType": "xs:int"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Ground speed, kt"
+      }
+     ],
+     "idShort": "GroundSpeed",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/AircraftOperationalData/1/0/GroundSpeed"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "180",
+     "valueType": "xs:int"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "True track, degrees"
+      }
+     ],
+     "idShort": "Track",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/AircraftOperationalData/1/0/Track"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "90",
+     "valueType": "xs:double"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Vertical speed, ft/min"
+      }
+     ],
+     "idShort": "VerticalSpeed",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/AircraftOperationalData/1/0/VerticalSpeed"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "500",
+     "valueType": "xs:int"
+    },
+    {
+     "description": [
+      {
+       "language": "en",
+       "text": "Airborne as determined by the box"
+      }
+     ],
+     "idShort": "Airborne",
+     "modelType": "Property",
+     "semanticId": {
+      "keys": [
+       {
+        "type": "GlobalReference",
+        "value": "https://example.org/submodel/AircraftOperationalData/1/0/Airborne"
+       }
+      ],
+      "type": "ExternalReference"
+     },
+     "value": "true",
+     "valueType": "xs:boolean"
+    }
+   ]
+  }
+ ]
+}

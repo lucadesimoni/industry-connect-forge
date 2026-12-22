@@ -8,7 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Info, AlertCircle, Check } from 'lucide-react';
-import { UNSNode, ISA95Level } from '@/types/industrial';
+import { Domain, UNSNode, ISA95Level } from '@/types/industrial';
+import { DEFAULT_DOMAIN, DOMAINS, DOMAIN_KEYS, domainOfNode, isDomain, levelLabel } from '@/lib/domains';
 import { useUNSNodes } from '@/hooks/useUNSNodes';
 import { useRDS } from '@/hooks/useRDS';
 import { useToast } from '@/hooks/use-toast';
@@ -44,6 +45,7 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [level, setLevel] = useState<ISA95Level>('Enterprise');
+  const [siteDomain, setSiteDomain] = useState<Domain>(DEFAULT_DOMAIN);
   const [parentId, setParentId] = useState<string | null>(null);
   const [mqttTopicsInput, setMqttTopicsInput] = useState('');
   
@@ -62,6 +64,7 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
       setDescription(node?.description || '');
       setLevel(node?.level || 'Enterprise');
       setParentId(node?.parentId || null);
+      setSiteDomain(isDomain(node?.metadata?.domain) ? node.metadata.domain : DEFAULT_DOMAIN);
       setFunctionAspect(node?.metadata?.function_aspect || '');
       setProductAspect(node?.metadata?.product_aspect || '');
       const existingTopics = Array.isArray(node?.metadata?.mqtt_topics)
@@ -91,6 +94,10 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
   const parentNode = useMemo(() => {
     return parentId ? nodes.find(n => n.id === parentId) || null : null;
   }, [parentId, nodes]);
+
+  // chosen on the Site, inherited below it
+  const domain = level === 'Site' ? siteDomain : domainOfNode(parentNode, nodes);
+  const levelNames = DOMAINS[domain].levels;
 
   // Build linked RDS data for Cell level
   const linkedRDSData = useMemo(() => {
@@ -130,8 +137,8 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
   // Location code already assigned to this node (its linked location RDS) stays
   // authoritative when editing; new nodes derive one from the names.
   const metadataOptions = useMemo(
-    () => ({ locationCode: locationCodeForNode(node?.id, rdsList) }),
-    [node?.id, rdsList]
+    () => ({ locationCode: locationCodeForNode(node?.id, rdsList), domain }),
+    [node?.id, rdsList, domain]
   );
 
   // Build preview metadata
@@ -239,7 +246,7 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
                   designation: rdsData.designation,
                   aspectCode: rdsData.aspectCode,
                   objectClass: rdsData.objectClass,
-                  description: `Location: ${name.trim()} (${level})`,
+                  description: `Location: ${name.trim()} (${levelNames[level]})`,
                   linkedUNSNodeId: result.id,
                   linkedAASId: undefined,
                   isInstance: false,
@@ -324,7 +331,7 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
         <DialogHeader>
           <DialogTitle>{node ? 'Edit UNS Node' : 'Create UNS Node'}</DialogTitle>
           <DialogDescription>
-            Create a node in the Unified Namespace hierarchy following ISA-95 structure.
+            Create a node in the Unified Namespace: a plant, an airfield, a building or infrastructure on the five ISA-95 levels.
           </DialogDescription>
         </DialogHeader>
         
@@ -398,7 +405,7 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
                 {ISA95_LEVEL_ORDER.map((lvl) => (
                   <SelectItem key={lvl} value={lvl}>
                     <div className="flex items-center gap-2">
-                      <span>{lvl}</span>
+                      <span>{lvl}{levelNames[lvl] !== lvl ? ` (${levelNames[lvl]})` : ''}</span>
                       {isLocationLevel(lvl) ? (
                         <Badge variant="outline" className="text-xs">Location RDS</Badge>
                       ) : (
@@ -416,6 +423,22 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
               }
             </p>
           </div>
+
+          {/* Domain: chosen once per site */}
+          {level === 'Site' && (
+            <div className="space-y-2">
+              <Label htmlFor="domain">What is this site?</Label>
+              <Select value={siteDomain} onValueChange={(v) => setSiteDomain(v as Domain)}>
+                <SelectTrigger id="domain"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {DOMAIN_KEYS.map(d => <SelectItem key={d} value={d}>{DOMAINS[d].label}</SelectItem>)}
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground">
+                {DOMAINS[siteDomain].hint}. Levels: {ISA95_LEVEL_ORDER.map(l => DOMAINS[siteDomain].levels[l]).join(' → ')}
+              </p>
+            </div>
+          )}
 
           {/* Parent Node */}
           {level !== 'Enterprise' && (
@@ -438,7 +461,7 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
                       <SelectItem key={n.id} value={n.id}>
                         <div className="flex items-center gap-2">
                           <span>{n.name}</span>
-                          <Badge variant="outline" className="text-xs">{n.level}</Badge>
+                          <Badge variant="outline" className="text-xs">{levelLabel(n, nodes)}</Badge>
                         </div>
                       </SelectItem>
                     ))
@@ -461,7 +484,7 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder={`e.g., ${level === 'Enterprise' ? 'Pilatus' : level === 'Site' ? 'Stans' : level === 'Area' ? 'Hall3' : level === 'Line' ? 'AssemblyLine1' : 'Station01'}`}
+              placeholder={`e.g., ${DOMAINS[domain].examples[level]}`}
             />
           </div>
 
@@ -565,7 +588,7 @@ export const UNSDialog = ({ open, onOpenChange, node, nodes }: UNSDialogProps) =
           <Alert>
             <Info className="h-4 w-4" />
             <AlertDescription className="text-xs">
-              <strong>Hierarchy:</strong> Enterprise → Site → Area → Line → Cell. 
+              <strong>Hierarchy:</strong> {ISA95_LEVEL_ORDER.map(l => levelNames[l]).join(' → ')}.
               {isLocationLevel(level) 
                 ? ' RDS location codes are auto-generated for levels up to Line.'
                 : ' Cell level uses function (=) and product (-) aspects to identify assets/work areas.'

@@ -37,6 +37,7 @@ Example hierarchy: `Pilatus / Stans / Hall-3 / Line 01 / CNC 5`
 | Location projection | `enterprise/locations/{Site}/{Area}/{Line}` | `enterprise/locations/Stans/Hall-3/Line_01` | Where things are (Track & Trace view of the UNS) |
 | Assets at location (filter) | `enterprise/locations/{…}/assets/+/#` | `enterprise/locations/Stans/Hall-3/Line_01/assets/+/#` | **Subscription filter only**, discovers tracked assets |
 | Tracked asset identity | `enterprise/assets/{assetId}/{telemetry\|status\|events}/…` | `enterprise/assets/urn:acme:tracked:container:box-1/status/state` | Stable identity of carriers/containers |
+| Late telemetry | `enterprise/assets/{assetId}/telemetry/location/late` | `enterprise/assets/urn:acme:aircraft:X-ABC1/telemetry/location/late` | Positions delivered after a newer one (aircraft, vehicles). **Never retained** (ADR 0005) |
 | Asset at location | `enterprise/locations/{path}/assets/{assetId}` | `enterprise/locations/plant-ch/line-3/assets/…` | Current location of a tracked asset |
 | Context binding | `enterprise/contexts/{type}/{contextId}/assets/{assetId}` | `enterprise/contexts/order/PO-471193/assets/…` | Order / work order / shipment binding |
 | Sparkplug edge node | `spBv1.0/{Enterprise}/{N*}/{Site-Area-Line}` | `spBv1.0/Pilatus/NDATA/Stans-Hall-3-Line_01` | Edge gateway per line |
@@ -114,7 +115,7 @@ The configuration lives in versioned files and is exercised by an integration
 test, so documentation and tested setup cannot drift apart:
 
 - [`deploy/mosquitto/mosquitto.conf`](../deploy/mosquitto/mosquitto.conf): TLS 1.2+ listener 8883 with client certificates (certificate CN = username), **secure WebSocket listener 8884** with password for browsers (live view in the app), internal listener 1883 with password for services on the Docker network (BaSyx), no anonymous access, persistence, retained messages, 1 MiB packets
-- [`deploy/mosquitto/acl`](../deploy/mosquitto/acl): one block per role (edge node, Sparkplug primary host, Track & Trace service, BaSyx, read-only consumers, read-only browser viewer `uns-viewer`, monitoring)
+- [`deploy/mosquitto/acl`](../deploy/mosquitto/acl): one block per role (edge node, Sparkplug primary host, Track & Trace service, gateway for aircraft and vehicles `mobile-gateway`, BaSyx, read-only consumers, read-only browser viewer `uns-viewer`, monitoring)
 
 `npm run test:broker` (or `sudo bash scripts/test-broker.sh`; CI runs it on every
 push) creates a throw-away CA and client certificates, starts Mosquitto with these
@@ -126,6 +127,8 @@ files and checks with real publish/subscribe round trips that:
   line's UNS state, send commands or read other edge nodes' commands;
 - the primary host's retained `STATE` reaches edge nodes, and the edge node's
   `NDEATH` Will is delivered when it disconnects ungracefully;
+- the gateway for aircraft and vehicles writes telemetry, status and events of assets only,
+  and reads nothing, so no broker message can reach a vehicle;
 - read-only consumers and clients without an ACL entry cannot publish or read;
 - BaSyx (internal listener, password) can publish only its repository events,
   not into the UNS or Sparkplug; wrong passwords and anonymous clients are refused;
@@ -241,6 +244,8 @@ AAS → Sparkplug data types (from `mapValueTypeToSparkplug`):
 - [ ] `max_packet_size` covers the largest AAS DBIRTH.
 - [ ] Topic names were taken from the app (UNS dialog → topic preview) or validated
       with `validateMqttTopicName` / `parseSparkplugTopic`.
+- [ ] Gateways for movable assets put the time of measurement in the payload and send
+      late positions on `…/late`, not retained.
 - [ ] No AAS IRI is used as a topic level.
 
 ## References

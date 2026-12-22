@@ -37,7 +37,7 @@ sign() { # $1 CN, $2 out prefix, $3 extfile content
 }
 sign localhost server "subjectAltName=DNS:localhost,DNS:mosquitto,IP:127.0.0.1"
 cd ../clients
-for role in edge-stans-hall3-line01 scada-primary track-and-trace uns-reader monitoring; do
+for role in edge-stans-hall3-line01 scada-primary track-and-trace mobile-gateway uns-reader monitoring; do
   (cd ../certs && sign "$role" "../clients/$role" "basicConstraints=CA:FALSE")
 done
 cd ../..

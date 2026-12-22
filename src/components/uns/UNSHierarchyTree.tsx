@@ -4,6 +4,8 @@ import { ChevronRight, ChevronDown, Building2, MapPin, Box, Workflow, Cpu, Radio
 import { subtreeIds, TrackedAssetPlacement } from '@/lib/unsContext';
 import { qualityClass } from './movableStyles';
 import { cn } from '@/lib/utils';
+import { levelLabel } from '@/lib/domains';
+import { trackedAssetTypeLabel } from '@/lib/trackedAssetTypes';
 import { Badge } from '@/components/ui/badge';
 
 interface UNSHierarchyTreeProps {
@@ -138,10 +140,10 @@ export const UNSHierarchyTree = ({ nodes, selectedNodeId, onSelectNode, placemen
           ) : (
             <div className="w-6 flex-shrink-0" />
           )}
-          <Icon className={cn('h-4 w-4 shrink-0', getLevelColor(node.level))} aria-label={node.level} />
+          <Icon className={cn('h-4 w-4 shrink-0', getLevelColor(node.level))} aria-label={levelLabel(node, nodes)} />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-sm font-medium truncate" title={`${node.name} (${node.level})`}>{node.name}</span>
+              <span className="text-sm font-medium truncate" title={`${node.name} (${levelLabel(node, nodes)})`}>{node.name}</span>
               {node.metadata?.rds_location && (
                 <code className="hidden xl:inline-block min-w-[3rem] shrink-[4] truncate text-xs font-mono text-blue-400 bg-blue-400/10 px-1.5 py-0.5 rounded" title={node.metadata.rds_location}>
                   {node.metadata.rds_location}
@@ -168,7 +170,7 @@ export const UNSHierarchyTree = ({ nodes, selectedNodeId, onSelectNode, placemen
               >
                 <Radio className={cn('h-3.5 w-3.5 shrink-0', qualityClass(asset.currentQualityState))} />
                 <span className="min-w-0 flex-1 truncate font-mono text-xs">{asset.assetId}</span>
-                <Badge variant="outline" className="text-[10px] flex-shrink-0">{asset.assetType}</Badge>
+                <Badge variant="outline" className="text-[10px] flex-shrink-0">{trackedAssetTypeLabel(asset.assetType)}</Badge>
               </button>
             ))}
             {children.map(child => renderNode(child, depth + 1))}
@@ -185,7 +187,7 @@ export const UNSHierarchyTree = ({ nodes, selectedNodeId, onSelectNode, placemen
     <div className="space-y-1">
       {rootNodes.length === 0 ? (
         <div className="text-sm text-muted-foreground p-4">
-          No UNS nodes found. Create an Enterprise node to start building your ISA-95 hierarchy.
+          No UNS nodes found. Create an Enterprise node first, then a site: a plant, an airfield, a building or infrastructure.
         </div>
       ) : (
         rootNodes.map((node) => renderNode(node, 0))
@@ -193,8 +195,10 @@ export const UNSHierarchyTree = ({ nodes, selectedNodeId, onSelectNode, placemen
       {placement && placement.unplaced.length > 0 && (
         <div className="mt-4 border-t pt-3">
           <p className="mb-1 flex items-center gap-2 px-3 text-xs font-semibold text-muted-foreground">
-            <AlertTriangle className="h-3.5 w-3.5 text-yellow-500" />
-            Movable assets not in the UNS ({placement.unplaced.length})
+            {placement.unplaced.some(u => !(u.reason === 'noLocation' && u.asset.currentState === 'in_transit')) && (
+              <AlertTriangle className="h-3.5 w-3.5 text-yellow-500" />
+            )}
+            Movable assets without a place in the UNS ({placement.unplaced.length})
           </p>
           {placement.unplaced.map(({ asset, reason }) => (
             <button
@@ -206,7 +210,7 @@ export const UNSHierarchyTree = ({ nodes, selectedNodeId, onSelectNode, placemen
             >
               <Radio className={cn('h-3.5 w-3.5 shrink-0', qualityClass(asset.currentQualityState))} />
               <span className="min-w-0 flex-1 truncate font-mono text-xs">{asset.assetId}</span>
-              <span className="text-[10px] text-muted-foreground flex-shrink-0">{UNPLACED_REASON[reason]}</span>
+              <span className="text-[10px] text-muted-foreground flex-shrink-0">{reason === 'noLocation' && asset.currentState === 'in_transit' ? 'in transit' : UNPLACED_REASON[reason]}</span>
             </button>
           ))}
         </div>
