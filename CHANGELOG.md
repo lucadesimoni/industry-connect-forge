@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 – Licences
+
+- **LICENSE and NOTICE.md:** proprietary, publicly visible, not open source. IDTA submodel templates are credited (CC BY 4.0).
+- **Every build contains `third-party-licenses.txt`** with the licence texts of the bundled npm packages; a copyleft or unknown licence stops the build.
+
 ## 2026-12-22 – Aircraft, smart buildings and infrastructure
 
 - **Domains:** a site is now a plant, an airfield, a building or infrastructure. The levels take the names of that field (e.g. Building → Storey → Room). Topics, codes and existing data do not change ([ADR 0004](docs/adr/0004-domains.md)).

@@ -1,4 +1,7 @@
-# Welcome to your Lovable project
+# Industry Connect Forge
+
+**© 2026 Outthinkx by Luca De Simoni. All rights reserved.** Proprietary software, publicly visible for viewing only, **not open source**. No use, copy or change without a written agreement.
+See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) (third-party parts).
 
 ## Project info
 
