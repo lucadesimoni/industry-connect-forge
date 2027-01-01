@@ -25,6 +25,14 @@ export default tseslint.config(
     },
   },
   {
+    // Vendored shadcn/ui and AI Elements files export variants and hooks next to
+    // their components. The rule only concerns hot reload during development.
+    files: ["src/components/ui/**/*.tsx", "src/components/ai-elements/**/*.tsx"],
+    rules: {
+      "react-refresh/only-export-components": "off",
+    },
+  },
+  {
     // Cloud functions run in Deno: the triple-slash reference to the shared
     // AI Gateway model catalog is what lets `deno check` see the models.
     files: ["supabase/functions/**/*.ts"],

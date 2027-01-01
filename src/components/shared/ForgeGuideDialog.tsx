@@ -1,3 +1,5 @@
+// Without it formulas show twice: once drawn, once as the hidden text for screen readers
+import 'katex/dist/katex.min.css';
 import { useEffect, useRef, useState } from 'react';
 import type { ChatStatus, UIMessage } from 'ai';
 import { Factory, RotateCcw } from 'lucide-react';

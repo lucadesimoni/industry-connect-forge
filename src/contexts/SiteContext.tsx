@@ -1,16 +1,6 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Site } from '@/types/industrial';
+import { useState, useEffect, ReactNode } from 'react';
 import { useSites } from '@/hooks/useSites';
-
-interface SiteContextType {
-  selectedSiteId: string | null;
-  setSelectedSiteId: (siteId: string | null) => void;
-  selectedSite: Site | null;
-  sites: Site[];
-  isLoading: boolean;
-}
-
-const SiteContext = createContext<SiteContextType | undefined>(undefined);
+import { SiteContext } from './useSiteContext';
 
 export const SiteProvider = ({ children }: { children: ReactNode }) => {
   const { sites, isLoading } = useSites();
@@ -52,12 +42,3 @@ export const SiteProvider = ({ children }: { children: ReactNode }) => {
     </SiteContext.Provider>
   );
 };
-
-export const useSiteContext = () => {
-  const context = useContext(SiteContext);
-  if (context === undefined) {
-    throw new Error('useSiteContext must be used within a SiteProvider');
-  }
-  return context;
-};
-

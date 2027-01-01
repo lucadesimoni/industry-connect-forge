@@ -73,6 +73,8 @@ export function AppSidebar({ activeTab, onTabChange }: AppSidebarProps) {
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.id}>
                   <SidebarMenuButton
+                    // two text lines: the default fixed height cuts off the second one
+                    className="h-auto py-1.5"
                     isActive={activeTab === item.id}
                     onClick={() => onTabChange(item.id)}
                     tooltip={collapsed ? item.title : undefined}

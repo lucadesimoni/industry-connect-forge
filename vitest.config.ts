@@ -6,7 +6,7 @@ export default defineConfig({
     alias: {
       '@': path.resolve(__dirname, './src'),
       // edge functions (Deno) import npm packages with the npm: specifier
-      'npm:zod@3': 'zod',
+      'npm:zod@4': 'zod',
     },
   },
   test: {

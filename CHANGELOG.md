@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0 – 2027-01-01 – First tagged release
+
+- **Faster first load:** the sign-in page loads 160 kB of compressed JavaScript and the app about 280 kB, before 840 kB. Screens and the chat with its Markdown, formula and diagram renderers are loaded when needed.
+- **Assets load with one request** instead of one per asset and per submodel (44 requests with the current data).
+- **No blank page after a release:** if a tab was open and its files are gone, the app shows a message with a Reload button; if only the chat is affected, the rest keeps working.
+- **Security updates:** react-router 7, zod 4, katex 0.19 and all compatible fixes. Production dependencies went from 24 advisories (1 critical, 13 high) to 2 moderate ones in a build tool. `mermaid` stays at 11: version 12 brings `elkjs` (EPL/GPL), which the licence check stops.
+- **Chat function:** uses zod 4, limits one conversation to 400 messages and keeps accepting the existing node ids, which are not strict RFC 9562 UUIDs.
+- **Fixed:** formulas in chat answers appeared twice; subtitles in the sidebar were cut off.
+- **Verification:** 194 unit tests and a browser run of the production build (sign-in, screens, chat with table, formula and diagram, phone, missing files after a release).
+
 ## 2026-12-24 – Licences
 
 - **LICENSE and NOTICE.md:** proprietary, publicly visible, not open source. IDTA submodel templates are credited (CC BY 4.0).

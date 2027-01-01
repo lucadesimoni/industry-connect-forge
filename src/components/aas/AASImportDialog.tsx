@@ -11,7 +11,7 @@ import { parseAASXFile } from '@/lib/aasxPackage';
 
 import { useToast } from '@/hooks/use-toast';
 import { useAAS } from '@/hooks/useAAS';
-import { useSiteContext } from '@/contexts/SiteContext';
+import { useSiteContext } from '@/contexts/useSiteContext';
 import { AASValueType } from '@/types/industrial';
 
 interface AASImportDialogProps {

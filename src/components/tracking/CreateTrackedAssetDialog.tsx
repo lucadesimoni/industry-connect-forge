@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useTrackedAssets } from '@/hooks/useTrackedAssets';
-import { useSiteContext } from '@/contexts/SiteContext';
+import { useSiteContext } from '@/contexts/useSiteContext';
 import { TRACKED_ASSET_TYPES } from '@/lib/trackedAssetTypes';
 import { validateAssetId } from '@/lib/validation';
 import { UNSLocationSelect } from './UNSLocationSelect';

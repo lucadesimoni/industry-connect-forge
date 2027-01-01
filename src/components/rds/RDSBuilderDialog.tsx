@@ -13,7 +13,7 @@ import { z } from 'zod';
 import { useRDS } from '@/hooks/useRDS';
 import { RDSCatalogueDialog } from './RDSCatalogueDialog';
 import { buildAssetRDSDesignation, generateAssetSparkplugTopics, normalizeRDSLocation, normalizeUnsTopic, rdsDeviceId, sparkplugEdgePath } from '@/lib/hierarchyUtils';
-import { useSiteContext } from '@/contexts/SiteContext';
+import { useSiteContext } from '@/contexts/useSiteContext';
 import { isUniqueRDSDesignation } from '@/lib/validation';
 import type { RDSStandard } from '@/lib/rdsStandards';
 import type { UNSNode, UNSNodeMetadata, AAS, RDSDesignation } from '@/types/industrial';
@@ -217,7 +217,7 @@ export const RDSBuilderDialog = ({ open, onOpenChange, unsNodes, aasList }: RDSB
     } catch (error) {
       if (error instanceof z.ZodError) {
         const newErrors: Record<string, string> = {};
-        error.errors.forEach((err) => {
+        error.issues.forEach((err) => {
           if (err.path[0]) {
             newErrors[err.path[0].toString()] = err.message;
           }

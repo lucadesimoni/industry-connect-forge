@@ -1,6 +1,6 @@
 /** Request rules and snapshot scoping of the read-only Forge Guide chat (edge function). */
 import { describe, expect, it } from 'vitest';
-import { buildScopeSnapshot, requestSchema, SNAPSHOT_LIMIT, subtreeIds } from '../../../supabase/functions/explain-asset/policy';
+import { buildScopeSnapshot, MAX_MESSAGES, requestSchema, SNAPSHOT_LIMIT, subtreeIds } from '../../../supabase/functions/explain-asset/policy';
 
 const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const ask = { role: 'user' as const, content: 'What is here?' };
@@ -10,6 +10,15 @@ describe('requestSchema', () => {
     expect(requestSchema.safeParse({ assetId: uuid(1), messages: [ask] }).success).toBe(true);
     expect(requestSchema.safeParse({ nodeId: uuid(1), messages: [ask] }).success).toBe(true);
     expect(requestSchema.safeParse({ messages: [ask] }).success).toBe(true);
+  });
+  it('accepts the ids that exist in the database, also without RFC 9562 version bits', () => {
+    expect(requestSchema.safeParse({ nodeId: 'e0000005-0000-0000-0000-000000000003', messages: [ask] }).success).toBe(true);
+  });
+  it('answers malformed bodies with an issue instead of throwing, and bounds the conversation', () => {
+    for (const body of [null, {}, { messages: 'x' }, { messages: [] }]) expect(requestSchema.safeParse(body).success).toBe(false);
+    expect(requestSchema.safeParse({ messages: Array(MAX_MESSAGES).fill(ask) }).success).toBe(true);
+    const r = requestSchema.safeParse({ messages: Array(MAX_MESSAGES + 1).fill(ask) });
+    expect(r.error?.issues[0].message).toMatch(/too long/);
   });
   it('rejects two scopes, non-uuid ids and a missing user question', () => {
     expect(requestSchema.safeParse({ assetId: uuid(1), nodeId: uuid(2), messages: [ask] }).success).toBe(false);

@@ -1,6 +1,6 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { useSiteContext } from '@/contexts/SiteContext';
+import { useSiteContext } from '@/contexts/useSiteContext';
 import { Building2, Globe } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 

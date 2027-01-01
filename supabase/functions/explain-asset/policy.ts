@@ -1,18 +1,23 @@
-import { z } from 'npm:zod@3';
+import { z } from 'npm:zod@4';
 
 const message = z.object({
   role: z.enum(['user', 'assistant']),
   content: z.string().min(1).max(16000),
 });
 
+/** Upper bound for one request; the client sends the whole conversation each time. */
+export const MAX_MESSAGES = 400;
+
 /**
  * One conversation is scoped to an asset (assetId), a UNS node and everything
  * below it (nodeId), or, with neither, the whole plant the user can see.
  */
 export const requestSchema = z.object({
-  assetId: z.string().uuid().optional(),
-  nodeId: z.string().uuid().optional(),
-  messages: z.array(message).min(1),
+  // guid(), not uuid(): PostgreSQL accepts any 8-4-4-4-12 hex id, and existing UNS nodes
+  // have ids without RFC 9562 version bits (e0000005-0000-0000-0000-...), which uuid() rejects
+  assetId: z.guid().optional(),
+  nodeId: z.guid().optional(),
+  messages: z.array(message).min(1).max(MAX_MESSAGES, 'Conversation is too long. Start a new conversation.'),
 }).superRefine((value, ctx) => {
   if (value.assetId && value.nodeId) ctx.addIssue({ code: 'custom', message: 'Ask about one asset or one UNS node, not both.' });
   if (value.messages.at(-1)?.role !== 'user') ctx.addIssue({ code: 'custom', message: 'A user question is required.' });

@@ -4,7 +4,7 @@ import { Json } from '@/integrations/supabase/types';
 import { SubmodelTemplate } from '@/lib/aasTemplates';
 import { toast } from '@/hooks/use-toast';
 import { mapErrorToUserMessage } from '@/lib/errorHandler';
-import { useSiteContext } from '@/contexts/SiteContext';
+import { useSiteContext } from '@/contexts/useSiteContext';
 
 interface CustomTemplateRow {
   id: string;

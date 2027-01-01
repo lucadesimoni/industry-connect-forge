@@ -12,7 +12,7 @@ import { AAS, UNSNode } from '@/types/industrial';
 import { useAAS } from '@/hooks/useAAS';
 import { useToast } from '@/hooks/use-toast';
 import { Layers, Package, AlertTriangle } from 'lucide-react';
-import { useSiteContext } from '@/contexts/SiteContext';
+import { useSiteContext } from '@/contexts/useSiteContext';
 import { 
   filterUNSForAAS, 
   filterRDSForAAS, 

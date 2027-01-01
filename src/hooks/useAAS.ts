@@ -41,68 +41,43 @@ export const useAAS = () => {
   const { data: aasList = [], isLoading } = useQuery({
     queryKey: ['aas'],
     queryFn: async () => {
-      const { data: aasData, error: aasError } = await supabase
+      // One request with embedded submodels and properties instead of one per asset and submodel
+      const { data, error } = await supabase
         .from('aas')
-        .select('*')
+        .select('*, aas_submodels(*, aas_properties(*))')
         .order('id_short');
-      
-      if (aasError) throw aasError;
 
-      const aasWithSubmodels = await Promise.all(
-        aasData.map(async (aas) => {
-          const { data: submodelsData, error: subError } = await supabase
-            .from('aas_submodels')
-            .select('*')
-            .eq('aas_id', aas.id);
-          
-          if (subError) throw subError;
+      if (error) throw error;
 
-          const submodelsWithProperties = await Promise.all(
-            submodelsData.map(async (submodel) => {
-              const { data: propertiesData, error: propError } = await supabase
-                .from('aas_properties')
-                .select('*')
-                .eq('submodel_id', submodel.id);
-              
-              if (propError) throw propError;
-
-              return {
-                id: submodel.id,
-                idShort: submodel.id_short,
-                semanticId: submodel.semantic_id,
-                description: submodel.description,
-                properties: propertiesData.map(prop => ({
-                  id: prop.id,
-                  idShort: prop.id_short,
-                  valueType: prop.value_type,
-                  value: prop.value,
-                  unit: prop.unit || undefined,
-                  description: prop.description || undefined,
-                  semanticId: prop.semantic_id || undefined,
-                })) as AASProperty[],
-              } as AASSubmodel;
-            })
-          );
-
-          return {
-            id: aas.id,
-            assetId: aas.asset_id,
-            idShort: aas.id_short,
-            description: aas.description,
-            manufacturer: aas.manufacturer,
-            serialNumber: aas.serial_number,
-            submodels: submodelsWithProperties,
-            linkedUNSNodeId: aas.linked_uns_node_id || undefined,
-            linkedRDSId: aas.linked_rds_id || undefined,
-            isType: aas.is_type,
-            typeAASId: aas.type_aas_id || undefined,
-            createdAt: new Date(aas.created_at),
-            updatedAt: new Date(aas.updated_at),
-          } as AAS;
-        })
-      );
-      
-      return aasWithSubmodels;
+      return data.map((aas): AAS => ({
+        id: aas.id,
+        assetId: aas.asset_id,
+        idShort: aas.id_short,
+        description: aas.description,
+        manufacturer: aas.manufacturer,
+        serialNumber: aas.serial_number,
+        submodels: aas.aas_submodels.map(submodel => ({
+          id: submodel.id,
+          idShort: submodel.id_short,
+          semanticId: submodel.semantic_id,
+          description: submodel.description,
+          properties: submodel.aas_properties.map(prop => ({
+            id: prop.id,
+            idShort: prop.id_short,
+            valueType: prop.value_type,
+            value: prop.value,
+            unit: prop.unit || undefined,
+            description: prop.description || undefined,
+            semanticId: prop.semantic_id || undefined,
+          })) as AASProperty[],
+        })),
+        linkedUNSNodeId: aas.linked_uns_node_id || undefined,
+        linkedRDSId: aas.linked_rds_id || undefined,
+        isType: aas.is_type,
+        typeAASId: aas.type_aas_id || undefined,
+        createdAt: new Date(aas.created_at),
+        updatedAt: new Date(aas.updated_at),
+      }));
     },
   });
 

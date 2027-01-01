@@ -13,7 +13,7 @@ import { DEFAULT_DOMAIN, DOMAINS, DOMAIN_KEYS, domainOfNode, isDomain, levelLabe
 import { useUNSNodes } from '@/hooks/useUNSNodes';
 import { useRDS } from '@/hooks/useRDS';
 import { useToast } from '@/hooks/use-toast';
-import { useSiteContext } from '@/contexts/SiteContext';
+import { useSiteContext } from '@/contexts/useSiteContext';
 import {
   ISA95_LEVEL_ORDER,
   buildUNSMetadata,
