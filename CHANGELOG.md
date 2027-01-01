@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 – 2027-01-01 – Tools and data
+
+- **Build and test tools:** Vite 6.4.6, Vitest 4.1.12 and fixed versions of their dependencies. `npm audit` reports nothing for the app and 4 moderate advisories, all in `drizzle-kit` (development only); before 3 critical and 2 high.
+- **Location codes of Noser corrected:** `STOCKWER` → `STOCKWERK4`, `TISCHREI` → `TISCHREIHE2`, in the designations and the three nodes that use them. An old version had cut codes to 8 characters. The unused duplicate `+ROOTD4` is removed. Done with the guarded script `scripts/repair-noser-locations.ts`, which can also undo it (`rollback`); its result equals what "Regenerate Topics" computes.
+
 ## 1.0.0 – 2027-01-01 – First tagged release
 
 - **Faster first load:** the sign-in page loads 160 kB of compressed JavaScript and the app about 280 kB, before 840 kB. Screens and the chat with its Markdown, formula and diagram renderers are loaded when needed.

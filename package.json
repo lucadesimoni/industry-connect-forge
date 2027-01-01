@@ -2,7 +2,7 @@
   "name": "vite_react_shadcn_ts",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -104,10 +104,12 @@
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",
-    "vite": "^5.4.19",
-    "vitest": "^3.2.4"
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
   },
   "overrides": {
-    "katex": "$katex"
+    "katex": "$katex",
+    "postcss-selector-parser": "^6.1.6",
+    "protobufjs": "^7.6.6"
   }
 }
